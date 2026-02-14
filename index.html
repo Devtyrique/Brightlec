@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+        <link href="https://fonts.cdnfonts.com/css/newtown" rel="stylesheet">
+                
+        <!-- Tailwind CDN -->
+        <script src="https://cdn.tailwindcss.com"></script> 
+
+        <!-- Tailwind Config -->
+        <script>
+            tailwind = {
+            config:{
+            theme: {
+                extend: {
+                colors: {
+                    primary: '#3D7CC9',
+                    secondary: '#FF6A0C',
+                    neutralBg: '#F9FAFB',
+                    neutralText: '#3B3B3C',
+                    card: '#FFFFFF'
+                },
+                fontFamily: {
+                    customFont: ['Nunito', 'sans-serif'],
+                    headerFont: ['Newtown', 'sans-serif']
+                }
+                }
+            }
+            }
+            }
+        </script>
+        <title>BrightLec | Bill Analysis</title>
+    </head>
+    <body class="bg-neutralBg font-customFont text-neutralText text-lg">
+        <header class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 py-4 px-6 bg-card shadow-lg">
+            <img src="./assets/image/logo.png" class="w-32 md:w-40 mx-auto md:mx-0" alt="logo"/>
+
+            <ul class="flex justify-center md:justify-end gap-6 text-base md:text-lg font-semibold">
+                
+                <li>
+                    
+                    <a href="#" class="text-primary hover:text-secondary border-b-2 border-secondary pb-1">
+                        Bill Analysis
+                    </a>
+                </li>
+                <li>
+                    <a href="./sizing.html" class="hover:text-secondary">
+                        System calculation
+                    </a>
+                </li>
+            </ul>
+        </header>
+        <main class="container mx-auto px-4 py-8 mt-14">
+            <div class="grid grid-cols-1 md:grid-cols-2  gap-8">
+                <div class="bg-card px-10 py-8 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold font-headerFont text-primary text-center">ENTER BILL DETAILS</h2>
+                    <div id="usage-select">
+                        <div class="flex justify-center mt-8">
+                            <div class=" flex  gap-4 bg-neutralBg  rounded-full cursor-pointer">
+                                <p id="Day" class="active m-0 bg-secondary text-white px-4 py-2 rounded-full ">Day usage</p>
+                                <p id="Night" class=" px-4 py-2">Night usage</p>
+                            </div>
+                        </div>
+                        <p class="text-center mt-4">Choose your usage</p>
+                    </div>
+                    <form id="bill-analysis-form" class="mt-8 space-y-8">
+                        <div>
+                            <label for="monthly-bill" class="block text-lg font-medium mb-2">Monthly Bill ($) <span class="text-red-500">*</span></label>
+                            <input type="number" id="monthly-bill" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="eg 5000" important/>
+                            <p class="text-sm mt-4">Your average monthly electricity bill</p>
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <label for="cost-rise" class="block text-lg font-medium mb-2">Cost Rise (%) <span class="text-red-500">*</span></label>
+                            <input type="number" id="cost-rise" class="w-full bg-neutralBg border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="3% (fixed)" disabled/>
+                            <p class="text-sm mt-4">A standard annual increase is applied</p>
+                        </div>
+                        <div>
+                            <label for="tariff-type" class="block text-lg font-medium mb-2">Tariff Type <span class="text-red-500">*</span></label>
+                            <select id="tariff-type" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary" important>
+                                <option value="single-rate">Single Rate</option>
+                                <option value="time-of-use">Time of Use</option>
+                            </select>
+                            <p class="text-sm mt-4">Select the electricity plan you are currently on</p>
+                        </div>
+                        <div>
+                            <label for="feed-in-tariff" class="block text-lg font-medium mb-2">Feed-in Tariff <span class="text-red-500">*</span></label>
+                            <input type="number" id="feed-in-tariff" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="Enter value" important/>
+                            <p class="text-sm mt-4">Rate paid for excess solar power sent to the grid</p>
+                        </div>
+                        <div class="text-center mt-8">
+                            <button
+                            type="submit"
+                            id="billForm"
+                            class="bg-primary text-white px-8 py-3 rounded-lg font-semibold
+                                    hover:bg-secondary transition focus:outline-none focus:ring-2 focus:ring-secondary">
+                            Calculate Savings
+                            </button>
+
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="bg-card px-10 py-8 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold font-headerFont text-primary text-center">BILL ANALYSIS RESULT</h2>
+                    <div id="bill-results" class="bg-neutralBg p-8 py-6 rounded-xl text-lg md:text-2xl mt-8">
+                        <div class="flex justify-between mb-6">
+                            <p>Annual cost (no solar)</p>
+                            <p class="text-secondary"> <span class="text-sm">$</span> 0 </p>
+                        </div>
+                        <div class="flex justify-between mb-6">
+                            <p>Annual cost (with solar)</p>
+                            <p class="text-secondary"> <span class="text-sm">$</span> 0 </p>
+                        </div>
+                        <div class="flex justify-between mb-6">
+                            <p>Annual savings</p>
+                            <p class="text-secondary"> <span class="text-sm">$</span> 0</p>
+                        </div>
+                        <div class="flex justify-between mb-6">
+                            <p>Payback period</p>
+                            <p class="text-secondary"> <span class="text-sm">$</span> 0</p>
+                        </div>
+                        <div class="flex justify-between mb-6">
+                            <div>
+                                <p>Year projections</p>
+                                <p class="text-sm">Show long-term savings over time</p>
+                            </div>
+                            <label class="inline-flex items-center gap-4 cursor-pointer">
+                            <input type="checkbox" class="sr-only peer">
+
+                            <div
+                                class="relative w-9 h-5 rounded-full bg-gray-300
+                                    peer-checked:bg-secondary
+                                    after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+                                    after:h-4 after:w-4 after:rounded-full after:bg-white
+                                    after:transition-transform
+                                    peer-checked:after:translate-x-4">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto mt-4">
+                            <table id="projection-table" class="w-full border-collapse">
+
+                                    
+                                        <tr class="text-center text-secondary">
+                                            <th class=" px-10 py-4 border border-r-neutralText border-b-neutralText">Year</th>
+                                            <th class="  px-10 py-4 ">5</th>
+                                            <th class="  px-10 py-4">10</th>
+                                            <th class="  px-10 py-4">25</th>
+                                        </tr>
+                                        <tr class="text-center border border-t-neutralText">
+                                            <th class="  text-secondary  px-10 py-4 border border-r-neutralText">Value</th>
+                                            <td class=" text-primary  px-10 py-4">$0</td>
+                                            <td class="text-primary  px-10 py-4">$0</td>
+                                            <td class="text-primary  px-10 py-4">$0</td>
+                                        </tr>
+                                </table>
+                            </div>
+                    </div>
+                    <div class="text-right mt-8">
+                        <button
+                            type="submit"
+                            id="print-btn"
+                            
+                            class="border border-primary text-primary px-8 py-3 rounded-lg font-semibold
+                                    hover:bg-secondary hover:text-white transition focus:outline-none focus:ring-2 focus:ring-secondary">
+                            Print
+                            </button>
+
+                    </div>
+                </div>
+                
+            </div>
+            <div id="cta" class="text-center mt-16">
+                <p class="text-sm mb-6">Want to see what system size achieves these saving ?</p>
+                <a href="./sizing.html" id="sizing-connect-cta" class="bg-primary text-white px-12 py-3 rounded-lg font-semibold hover:bg-secondary transition focus:outline-none focus:ring-2 focus:ring-primary">View Solar & Battery Sizing</a>
+            </div>
+        </main>
+    </body> 
+    <script src="./Js/print.js"></script>
+    <script src="./Js/bill-calculator.js"></script>
+
+ </html> 
+

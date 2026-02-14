@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+        <link href="https://fonts.cdnfonts.com/css/newtown" rel="stylesheet">
+        <link rel="stylesheet" href="enhance.css">
+                
+        <!-- Tailwind CDN -->
+        <script src="https://cdn.tailwindcss.com"></script> 
+
+        <!-- Tailwind Config -->
+        <script>
+            tailwind = {
+            config:{
+            theme: {
+                extend: {
+                colors: {
+                    primary: '#3D7CC9',
+                    secondary: '#FF6A0C',
+                    neutralBg: '#F9FAFB',
+                    neutralText: '#3B3B3C',
+                    card: '#FFFFFF'
+                },
+                fontFamily: {
+                    customFont: ['Nunito', 'sans-serif'],
+                    headerFont: ['Newtown', 'sans-serif']
+                }
+                }
+            }
+            }
+            }
+        </script>
+        <title>BrightLec | System Recommendation</title>
+    </head>
+    <body class="bg-neutralBg font-customFont text-neutralText text-lg">
+        <header class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 py-4 px-6 bg-card shadow-lg">
+            <img src="./assets/image/logo.png" class="w-32 md:w-40 mx-auto md:mx-0" alt="logo"/>
+
+            <ul class="flex justify-center md:justify-end gap-6 text-base md:text-lg font-semibold">
+                
+                <li>
+                    
+                    <a href="./index.html" class="hover:text-secondary">
+                        Bill Analysis
+                    </a>
+                </li>
+                <li>
+                    <a href="#"  class="text-primary hover:text-secondary border-b-2 border-secondary pb-1">
+                        System calculation
+                    </a>
+                </li>
+            </ul>
+        </header>
+        <main class="container mx-auto px-4 py-8 mt-14">
+            <div class="grid grid-cols-1 md:grid-cols-2  gap-8">
+                <div class="bg-card px-10 py-8 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold font-headerFont text-primary text-center">YOUR ENERGY PROFILE</h2>
+                    <div id="usage-select">
+                        <div class="flex justify-center mt-8">
+                            <div class=" flex  gap-4 bg-neutralBg  rounded-full cursor-pointer">
+                                <p id="Day" class="active  bg-secondary text-white px-4 py-2 rounded-full ">Day usage</p>
+                                <p id="Night" class=" px-4 py-2">Night usage</p>
+                            </div>
+                        </div>
+                        <p class="text-center mt-4">Choose when your electricity is mostly used</p>
+                    </div>
+                    <form id="sizingForm" class="mt-8 space-y-8">
+                        <div>
+                            <label for="dailyKwh" class="block text-lg font-medium mb-2">Daily kWh <span class="text-red-500">*</span></label>
+                            <input type="number" step="0.1" id="dailyKwh" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary" placeholder="eg 5000" important/>
+                            <p class="text-sm mt-4">Average electricity used per day</p>
+                        </div>
+                        <div class="w-full ">
+                            <label for="oversize" class="block text-lg font-medium mb-2">
+                                Oversizing (%) <span class="text-red-500">*</span>
+                            </label>
+
+                            <div class="flex items-center gap-4 w-full">
+                                <p class="text-sm font-medium">0%</p>
+
+                                <div class="relative w-full">
+                                <!-- Value bubble -->
+                                <div
+                                    id="rangeValue"
+                                    class="absolute -top-10 text-sm font-semibold text-white bg-secondary px-2 py-1 rounded-md -translate-x-1/2"
+                                >
+                                    50%
+                                </div>
+
+                                <input
+                                    id="oversize"
+                                    type="range"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                    class="range-slider w-full appearance-none bg-transparent cursor-pointer"
+                                    
+                                />
+                                </div>
+
+                                <p class="text-sm font-medium">100%</p>
+                            </div>
+
+                            <p class="text-sm mt-4">Extra capacity for future energy needs</p>
+                            </div>
+
+                        <div>
+                            <label for="tariff-type" class="block text-lg font-medium mb-2">Battery option <span class="text-red-500">*</span></label>
+                            <select id="battery-option" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-secondary" important>
+                                
+                                <option value="none">No Battery</option>
+                                <option value="small">Small Battery</option>
+                                <option value="standard">Standard Battery</option>
+
+
+                            </select>
+                            <p class="text-sm mt-4">Store solar energy for right use.</p>
+                        </div>
+                        <div class="text-center mt-8">
+                            <button
+                            type="submit"
+                            class="bg-primary text-white px-8 py-3 rounded-lg font-semibold
+                                    hover:bg-secondary transition focus:outline-none focus:ring-2 focus:ring-secondary">
+                            Calculate system recommendation
+                            </button>
+
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="bg-card px-10 py-8 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-bold font-headerFont text-primary text-center">SYSTEM RECOMMENDATION</h2>
+                    <div class="bg-neutralBg p-8 py-6 rounded-xl text-lg md:text-2xl mt-8">
+                        <div class="flex justify-between mb-6">
+                            <p>System Size</p>
+                            <p class="text-secondary">N/A <span class="text-sm">unit</span> </p>
+                        </div>
+                        <div class="flex justify-between mb-6">
+                            <p>Estimated projection</p>
+                            <p class="text-secondary">N/A <span class="text-sm">unit</span> </p>
+                        </div>
+                        <div class="flex justify-between mb-6">
+                            <p>Battery Size</p>
+                            <p class="text-secondary">N/A <span class="text-sm">unit</span> </p>
+                        </div>
+                    </div>
+                    <textarea class="w-full h-36 bg-neutralBg border border-gray-300 rounded-xl px-6 py-2 mt-8 focus:outline-none focus:ring-2 focus:ring-secondary placeholder:text-neutralText" placeholder="Additional Notes..." readonly>
+                    
+                    </textarea>
+                    <div class="text-right mt-8">
+                        <button
+                            type="submit"
+                            id="printBtn"
+                            
+                            class="border border-primary text-primary px-8 py-3 rounded-lg font-semibold
+                                    hover:bg-secondary hover:text-white transition focus:outline-none focus:ring-2 focus:ring-secondary">
+                            Print
+                            </button>
+
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+    </body> 
+    <script src="./js/print.js"></script>
+    <script src="./js/sizing-calculator.js"></script>
+    
+ </html> 
+
